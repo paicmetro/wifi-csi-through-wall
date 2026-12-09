@@ -1,0 +1,12 @@
+menu "CSI transmitter"
+
+    config CSI_TX_RATE_HZ
+        int "ESP-NOW packets per second"
+        default 100
+        range 10 1000
+
+    config CSI_TX_LED_GPIO
+        int "Heartbeat LED GPIO (XIAO ESP32-C5 user LED = GPIO27)"
+        default 27
+
+endmenu

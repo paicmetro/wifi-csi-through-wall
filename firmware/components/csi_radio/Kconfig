@@ -1,0 +1,51 @@
+menu "CSI radio (shared by TX and RX)"
+
+    choice CSI_RADIO_BAND
+        prompt "Band"
+        default CSI_RADIO_BAND_2G
+        config CSI_RADIO_BAND_2G
+            bool "2.4 GHz"
+        config CSI_RADIO_BAND_5G
+            bool "5 GHz (experiment)"
+    endchoice
+
+    config CSI_RADIO_CHANNEL
+        int "Fixed Wi-Fi channel"
+        default 11 if CSI_RADIO_BAND_2G
+        default 36 if CSI_RADIO_BAND_5G
+        range 1 165
+        help
+            Primary channel used by TX and both RX. Pick the least busy one after a
+            channel survey; it must not change during a recording campaign.
+
+    choice CSI_RADIO_BW
+        prompt "Bandwidth"
+        default CSI_RADIO_BW_HT20
+        config CSI_RADIO_BW_HT20
+            bool "HT20 (57 subcarriers on ESP32-C5)"
+        config CSI_RADIO_BW_HT40
+            bool "HT40 (secondary channel below)"
+    endchoice
+
+    config CSI_RADIO_COUNTRY
+        string "Country code"
+        default "HR"
+        help
+            Regulatory domain applied by the Wi-Fi driver (channel list, max power).
+
+    config CSI_RADIO_TX_POWER_QDBM
+        int "Max TX power in 0.25 dBm units"
+        default 68
+        range 8 84
+        help
+            EU limit on 2.4 GHz is 20 dBm EIRP. The included FPC antenna has 2.8 dBi gain,
+            so the conducted power must stay at or below ~17 dBm (68 -> driver maps to 66,
+            i.e. 16.5 dBm). Raise only with a lower-gain antenna.
+
+    config CSI_RADIO_TX_MAC
+        string "TX MAC address (locally administered)"
+        default "1a:c5:00:00:00:01"
+        help
+            The TX uses this fixed MAC; the RX accepts CSI only from it.
+
+endmenu

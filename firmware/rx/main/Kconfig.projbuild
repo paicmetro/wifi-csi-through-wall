@@ -1,0 +1,21 @@
+menu "CSI receiver"
+
+    config CSI_RX_QUEUE_LEN
+        int "CSI queue depth (packets)"
+        default 32
+        range 4 256
+        help
+            Buffer between the Wi-Fi task and the USB writer. 32 packets = 320 ms at 100 Hz.
+
+    config CSI_RX_FORCE_GAIN
+        bool "Freeze AGC after learning a baseline from the first 100 packets"
+        default n
+        help
+            Removes AGC steps from the CSI amplitude, at the risk of clipping if the
+            signal later gets much stronger. Off by default: the PC compensates instead.
+
+    config CSI_RX_LED_GPIO
+        int "Activity LED GPIO (XIAO ESP32-C5 user LED = GPIO27)"
+        default 27
+
+endmenu

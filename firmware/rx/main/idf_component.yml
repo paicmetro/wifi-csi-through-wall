@@ -1,0 +1,10 @@
+## IDF Component Manager manifest
+dependencies:
+  idf: ">=6.0.0"
+  # Closed-source, prebuilt per IDF minor version. 0.1.5 ships ESP32-C5 builds for IDF 5.5
+  # and 6.0 only, so it is pulled in only where a matching library exists; rx_main.c
+  # detects it with __has_include and sends gain fields only when available.
+  espressif/esp_csi_gain_ctrl:
+    version: ">=0.1.5"
+    rules:
+      - if: "idf_version < 6.1.0"
