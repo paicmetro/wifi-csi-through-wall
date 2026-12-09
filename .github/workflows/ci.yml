@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Python ${{ matrix.python }} (lint + tests)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: host/pyproject.toml
+      - name: Install
+        run: python -m pip install -e "host[dev]"
+      - name: Lint
+        run: |
+          ruff check host
+          ruff format --check host
+      - name: Tests
+        run: python -m pytest host
+
+  firmware:
+    name: Firmware ${{ matrix.app }} (ESP-IDF v6.0.3, ESP32-C5)
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0.3
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [tx, rx]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (fails on compiler warnings)
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . "$IDF_PATH/export.sh"
+          cd "firmware/${{ matrix.app }}"
+          idf.py build 2>&1 | tee build.log
+          if grep -E "warning:" build.log; then
+            echo "::error::compiler warnings in ${{ matrix.app }}"
+            exit 1
+          fi
+      - name: Size
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py -C "firmware/${{ matrix.app }}" size
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.app }}
+          path: |
+            firmware/${{ matrix.app }}/build/*.bin
+            firmware/${{ matrix.app }}/build/bootloader/bootloader.bin
+            firmware/${{ matrix.app }}/build/partition_table/partition-table.bin
+            firmware/${{ matrix.app }}/build/flasher_args.json
+          if-no-files-found: error
