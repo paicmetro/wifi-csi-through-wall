@@ -88,8 +88,11 @@ with a split that never puts the same recording in train and test. **Met.**
   exact model to confirm).
   - RX1 and RX2: USB-C data cables, about 1 m each.
   - TX: USB charger.
-  - Nucleo: its own 1 m cable plus a passive USB 2.0 extension (A male to A female) under the
-    door; the measured run needs about 4 m, so buy 5 m.
+  - Nucleo: a single 5 m USB-A to mini-USB cable under the door (aliexpress item
+    1005005618149423, "5m"); the measured run needs about 4 m. Fallback: the existing 1 m
+    cable plus a 5 m passive extension (aliexpress item 1005005963906770).
+  - RX cables: USB-C to USB-C, 1 m (aliexpress item 1005008819273807), into the laptop's
+    USB-C ports, so a USB-A port stays free for the Nucleo.
   - Radar wiring: female-female Dupont wires (already owned).
 - [ ] Radars to order:
   - HLK-LD2450 "KIT-A" from the Hi-Link store (aliexpress item 1005007254785237); it includes a
