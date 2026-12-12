@@ -82,8 +82,20 @@ with a split that never puts the same recording in train and test. **Met.**
 - [ ] Included antenna: confirm band (needed for the 5 GHz experiment; a dual-band antenna may
   have to be bought — price/justification then).
 - [ ] AGC compensation on the PC: decide from real data (gain steps vs amplitude jumps).
-- [ ] Site details: free USB ports and cable lengths, wall material and room B layout, who uses
-  room B and when (people, pets), schedule.
+- [ ] Site details: wall material and room B layout, who uses room B and when (people, pets),
+  schedule.
+- [ ] Cabling (decided 2026-12-12). Recording laptop: ASUS TUF Gaming A16 (2× USB-A, 2× USB-C;
+  exact model to confirm).
+  - RX1 and RX2: USB-C data cables, about 1 m each.
+  - TX: USB charger.
+  - Nucleo: its own 1 m cable plus a passive USB 2.0 extension (A male to A female) under the
+    door; the measured run needs about 4 m, so buy 5 m.
+  - Radar wiring: female-female Dupont wires (already owned).
+- [ ] Radars to order:
+  - HLK-LD2450 "KIT-A" from the Hi-Link store (aliexpress item 1005007254785237); it includes a
+    4-wire cable with Dupont ends. A buyer reports misleading wire colours, so check the pinout
+    against the datasheet before powering it.
+  - HLK-LD2410C with pre-soldered pins (aliexpress item 1005007344762696).
 - [ ] Professor's feedback on the proposal.
 
 ## Estimate for E1 (after the boards arrive)
